@@ -1,25 +1,14 @@
-import { Button } from "@/components/ui/button";
-import { Loader2 } from "lucide-react";
-import { Streamdown } from 'streamdown';
+import { Link } from "wouter";
+import { ArrowUpLeft, LogIn, Moon, Sparkles } from "lucide-react";
+import { useAuth } from "@/_core/hooks/useAuth";
+import { startLogin } from "@/const";
+import ColorStudio from "@/components/ColorStudio";
+import { useTheme } from "@/contexts/ThemeContext";
+import { useLocale } from "@/contexts/LocaleContext";
 
-/**
- * All content in this page are only for example, replace with your own feature implementation
- * When building pages, remember your instructions in Frontend Workflow, Frontend Best Practices, Design Guide and Common Pitfalls
- */
 export default function Home() {
-  // If theme is switchable in App.tsx, we can implement theme toggling like this:
-  // const { theme, toggleTheme } = useTheme();
-
-  return (
-    <div className="min-h-screen flex flex-col">
-      <main>
-        {/* Example: lucide-react for icons */}
-        <Loader2 className="animate-spin" />
-        Example Page
-        {/* Example: Streamdown for markdown rendering */}
-        <Streamdown>Any **markdown** content</Streamdown>
-        <Button variant="default">Example Button</Button>
-      </main>
-    </div>
-  );
+  const { user } = useAuth();
+  const { theme, toggleTheme } = useTheme();
+  const { isArabic, toggleLocale } = useLocale();
+  return <main className="page-root"><nav className="topbar"><Link href="/" className="brand"><span className="brand-mark"><i /><i /><i /><i /></span><span>ColorCraft</span></Link><div className="topbar-actions"><button className="theme-toggle" onClick={toggleLocale} aria-label="Toggle language">{isArabic ? "EN" : "ع"}</button>{user ? <Link href="/dashboard" className="nav-link">{user.name ? (user.name.split(" ")[0]) : (isArabic ? "مساحتي" : "Dashboard")}<ArrowUpLeft size={14} /></Link> : <button className="nav-link" onClick={() => startLogin()}><LogIn size={15} />{isArabic ? "تسجيل الدخول" : "Sign in"}</button>}{user && <Link href="/account" className="nav-link">{isArabic ? "الحساب" : "Account"}</Link>}<button className="theme-toggle" onClick={() => toggleTheme?.()} aria-label="Toggle theme"><Moon size={16} /><span>{theme === "dark" ? (isArabic ? "فاتح" : "Light") : (isArabic ? "داكن" : "Dark")}</span></button></div></nav><ColorStudio /><section className="feature-strip"><div><span className="feature-icon"><Sparkles size={18} /></span><strong>{isArabic ? "من اللوحة إلى المنتج" : "From palette to product"}</strong><p>{isArabic ? "اتخذ قرارات لونية واثقة ضمن سياق حقيقي، لا بالتخمين." : "Make confident color decisions with context, not guesswork."}</p></div><div><span className="feature-number">01</span><strong>{isArabic ? "اختر اللون المحوري" : "Choose your anchor"}</strong><p>{isArabic ? "اضبط الإضاءة والتشبع والشفافية والصيغ." : "Fine-tune lightness, saturation, opacity and formats."}</p></div><div><span className="feature-number">02</span><strong>{isArabic ? "جرّب النظام" : "Try the system"}</strong><p>{isArabic ? "عاين ألوانك داخل الواجهة التي تهمك." : "Preview your colors in the interface that matters."}</p></div><div><span className="feature-number">03</span><strong>{isArabic ? "احفظ الاتجاه" : "Save the direction"}</strong><p>{isArabic ? "نظّم اللوحات وشارك رابطاً للقراءة فقط." : "Keep palettes organized and share a read-only link."}</p></div></section></main>;
 }

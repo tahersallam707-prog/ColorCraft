@@ -1,0 +1,1 @@
+{"routes":[{"path":"/","title":"ColorCraft Studio"},{"path":"/dashboard","title":"My ColorCraft"},{"path":"/account","title":"Account"},{"path":"/admin","title":"ColorCraft Admin"},{"path":"/share/:token","title":"Shared ColorCraft Palette"},{"path":"/404","title":"Not found"}]}

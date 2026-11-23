@@ -8,6 +8,20 @@
       "when": 1788785580464,
       "tag": "0000_initial_users",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "5",
+      "when": 1795459957173,
+      "tag": "0001_exotic_leader",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1795460398290,
+      "tag": "0002_sudden_hardball",
+      "breakpoints": true
     }
   ]
 }

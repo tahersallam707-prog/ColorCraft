@@ -1,0 +1,1 @@
+ALTER TABLE `projects` ADD `opacity` int DEFAULT 100 NOT NULL;
