@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /dashboard
+Disallow: /account
+Disallow: /admin
+
+Sitemap: https://colorcraft-vtj2edkw.manus.space/sitemap.xml

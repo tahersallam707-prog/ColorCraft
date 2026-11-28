@@ -1,28 +1,107 @@
 # ColorCraft
 
-ColorCraft is a bilingual color-system studio for designers and developers. It turns the original single-file color playground into a real React/Express/tRPC/Drizzle application with live UI previews, saved palettes, read-only sharing and protected administration.
+[العربية](#العربية) · [English](#english)
 
-## What is included
+## العربية
 
-- HEX, RGB and HSL color workflows with lightness, saturation and opacity controls.
-- Harmonic palette generation and direct palette swatches.
-- Login, landing, dashboard and store preview templates with per-element color tuning.
-- Copy, JSON export, CSS export, private saved work and shareable read-only links.
-- Manus OAuth application sessions, database-backed users, user-owned projects and admin-only procedures.
-- Arabic/English direction switching, light/dark theme and responsive desktop/mobile layouts.
+ColorCraft منصة تفاعلية لتنسيق ودمج الألوان. تساعد المصممين والمطورين على اختيار لون محوري، توليد لوحات متناغمة، ضبط الإضاءة والتشبع والشفافية، ثم معاينة النظام مباشرة داخل نماذج لواجهات تسجيل الدخول والصفحات الرئيسية ولوحات التحكم والمتاجر.
 
-## Development
+### المعاينة المباشرة
+
+[فتح ColorCraft](https://colorcraft-vtj2edkw.manus.space)
+
+المستودع العام: [github.com/tahersallam707-prog/ColorCraft](https://github.com/tahersallam707-prog/ColorCraft)
+
+### المميزات
+
+- دعم HEX وRGB وHSL مع Color Picker.
+- التحكم في الإضاءة والتشبع والشفافية.
+- توليد لوحات ألوان متناغمة واقتراحات لونية.
+- معاينة مباشرة لقوالب Login وLanding وDashboard وStore.
+- تخصيص لون كل عنصر داخل المعاينة.
+- نسخ القيم وتصدير JSON وCSS.
+- حفظ المشاريع ومشاركتها بروابط قراءة فقط.
+- حسابات حقيقية عبر Manus OAuth مع قاعدة بيانات وصلاحيات منفصلة.
+- لوحة مستخدم ولوحة إدارة محمية على الخادم.
+- دعم العربية والإنجليزية والوضع الليلي والنهاري.
+
+### التشغيل محلياً
+
+يتطلب المشروع Node.js 22+ وpnpm 10+.
 
 ```bash
+pnpm install
 pnpm dev
+```
+
+للفحص والبناء والاختبارات:
+
+```bash
 pnpm check
 pnpm test
 pnpm build
-pnpm db:push
 ```
 
-The managed project supplies `DATABASE_URL`, Manus OAuth configuration and the development port. The database schema is kept in `drizzle/` and the API lives in `server/routers.ts`.
+تشغيل التطبيق الكامل يعتمد على متغيرات البيئة التي يوفرها Manus، ومنها `DATABASE_URL` وتهيئة Manus OAuth. لا تضع القيم السرية داخل المستودع؛ استخدم ملف `.env` محلياً أو إعدادات بيئة الاستضافة.
 
-## Authentication and permissions
+### البنية التقنية
 
-ColorCraft uses Manus OAuth for real account access. The authenticated user is upserted into `users`; projects are always queried with the current user ID. Admin procedures require the database `admin` role and are enforced on the server, not only hidden in the UI. Account registration and recovery are provided by the connected Manus account flow rather than a second password store inside ColorCraft.
+React 19 وTypeScript وVite للواجهة، Express وtRPC للخادم، وDrizzle ORM مع قاعدة بيانات MySQL-compatible مُدارة. المصادقة عبر Manus OAuth، وتُفرض ملكية المشاريع وصلاحيات الإدارة داخل إجراءات الخادم.
+
+### المطور وحقوق المشروع
+
+المطور ومالك المشروع: **طاهر سلام (Taher Sallam)** — [حساب GitHub](https://github.com/tahersallam707-prog). جميع حقوق مشروع ColorCraft محفوظة لصاحب المشروع، ما لم يُذكر خلاف ذلك في ملف ترخيص مستقل.
+
+## English
+
+ColorCraft is an interactive color-system studio for designers and developers. It helps users choose an anchor color, generate harmonious palettes, tune lightness, saturation and opacity, and preview the system inside login, landing-page, dashboard and storefront UI templates.
+
+### Live preview
+
+[Open ColorCraft](https://colorcraft-vtj2edkw.manus.space)
+
+Public repository: [github.com/tahersallam707-prog/ColorCraft](https://github.com/tahersallam707-prog/ColorCraft)
+
+### Features
+
+- HEX, RGB and HSL workflows with a Color Picker.
+- Lightness, saturation and opacity controls.
+- Harmonic palette generation and color suggestions.
+- Live Login, Landing, Dashboard and Store previews.
+- Per-element color customization inside the preview.
+- Copy values and export JSON or CSS.
+- Database-backed projects with read-only sharing links.
+- Real Manus OAuth accounts with server-enforced ownership and roles.
+- Protected user dashboard and admin dashboard.
+- Arabic/English localization plus light and dark themes.
+
+### Run locally
+
+The project requires Node.js 22+ and pnpm 10+.
+
+```bash
+pnpm install
+pnpm dev
+```
+
+Run checks, tests and a production build with:
+
+```bash
+pnpm check
+pnpm test
+pnpm build
+```
+
+The full application expects the environment values supplied by Manus, including `DATABASE_URL` and Manus OAuth configuration. Never commit secrets; use a local `.env` file or your hosting provider's secret manager.
+
+### Tech stack
+
+React 19, TypeScript and Vite power the frontend. Express and tRPC provide the server layer, while Drizzle ORM connects to a managed MySQL-compatible database. Manus OAuth handles authentication, and project ownership and admin authorization are enforced on the server.
+
+### Developer and ownership
+
+Developed and owned by **Taher Sallam (طاهر سلام)** — [GitHub profile](https://github.com/tahersallam707-prog). All ColorCraft project rights are reserved by the project owner unless a separate license file states otherwise.
+
+## Security
+
+The repository intentionally contains source code and public assets only. Environment files, build outputs, local databases, logs and Manus-generated runtime artifacts are excluded by `.gitignore`. Review the ignore rules and run a secret scan before publishing changes.
